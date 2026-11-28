@@ -1,0 +1,7 @@
+project:
+  name: "tui"
+  version: "0.1.0"
+  description: "Lightweight, pure-Go TUI framework and terminal design primitives with zero external dependencies"
+
+build:
+  output: "bin"
