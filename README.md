@@ -11,6 +11,10 @@ Krewire TUI is organized as a multi-module monorepo with 2 independent Go module
 - **Core Framework (`github.com/krewire/tui/core`)**: Structured application model (`App`), `Command`, `Flag`, subcommands, fuzzy suggestions, and progressive disclosure help formatting.
 - **Terminal Primitives (`github.com/krewire/tui/term`)**: Pure-Go ANSI colors, styling (bold, dim, underline), terminal capability detection (`NO_COLOR`, `TERM=dumb`), stream routing, and escape sequence sanitization.
 
+## Prerequisites
+
+- [Go](https://go.dev/) 1.27.3 or higher
+
 ## Installation
 
 ```bash
