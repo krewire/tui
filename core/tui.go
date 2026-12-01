@@ -126,6 +126,11 @@ func (a *App) Name() string {
 	return a.name
 }
 
+// HasCommand reports whether a command or alias with the given name is registered.
+func (a *App) HasCommand(name string) bool {
+	return a.findCommand(name) != nil
+}
+
 // Run parses tokens, dispatches to the matching command, and returns the
 // resulting exit code. Help is consistent across all forms (subcommand and flag):
 //
