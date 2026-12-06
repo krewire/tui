@@ -18,9 +18,9 @@ Operational guide for autonomous AI agents working inside the `krewire/tui` repo
 Before finishing work:
 ```bash
 gofmt -l .
-go vet ./...
-go test ./...
-CGO_ENABLED=0 go build ./...
+go vet ./core/... ./term/...
+go test ./core/... ./term/...
+CGO_ENABLED=0 go build ./core/... ./term/...
 ```
 
 
@@ -38,13 +38,13 @@ All AI coding agents and contributors should use **Krewire MCP** to ground archi
 ### Setup & Installation
 
 #### Option A: Remote MCP Server (Recommended)
-Connect any MCP-compatible client (Antigravity, Cursor `.cursor/mcp.json`, Claude Desktop `claude_desktop_config.json`) to `https://krewire.com/mcp/sse`:
+Connect any MCP-compatible client (Antigravity, Cursor `.cursor/mcp.json`, Claude Desktop `claude_desktop_config.json`) to the single unified endpoint `https://krewire.com/mcp` (JSON-RPC over POST, SSE over GET):
 
 ```json
 {
   "mcpServers": {
     "krewire": {
-      "url": "https://krewire.com/mcp/sse"
+      "url": "https://krewire.com/mcp"
     }
   }
 }
