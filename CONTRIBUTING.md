@@ -41,4 +41,4 @@ Pull requests and pushes to `main` execute `.github/workflows/ci.yaml`:
 
 ## Versioning Policy
 
-TUI follows semantic versioning aligned with the Krewire toolchain. Pre-1.0 development is coordinated across the workspace via `go.work`. Tagged releases will follow API stability ratification.
+TUI follows semantic versioning aligned with the Krewire toolchain. Pre-1.0 development is coordinated across the workspace via `go.work`. Tagged releases will follow API stability ratification. The full compatibility, tagging, and v1.0.0 entry criteria are maintained in [docs/release-policy.md](docs/release-policy.md).

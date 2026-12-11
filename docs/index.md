@@ -8,6 +8,7 @@ Welcome to the internal engineering documentation for **`krewire/tui`** (`github
 - [Getting Started](getting-started.md): Installation, quickstart examples, command dispatching, flag registration, and formatting.
 - [Module Catalog](modules/index.md): Reference documentation for [`core`](modules/core.md) (`github.com/krewire/tui/core`) and [`term`](modules/term.md) (`github.com/krewire/tui/term`).
 - [Contributing Guide](../CONTRIBUTING.md): Quality gates, pure-Go invariant, testing standards, and pull request workflow.
+- [Versioning & Release Policy](release-policy.md): Pre-1.0 API stability, SemVer tags, and stable release criteria.
 
 ## Overview & Core Principles
 
