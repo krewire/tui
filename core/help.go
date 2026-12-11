@@ -195,7 +195,7 @@ func (a *App) printCommandHelp(cmd *Command) {
 	a.stderr.Write([]byte("\n"))
 
 	fs := flag.NewFlagSet(cmd.Name, flag.ContinueOnError)
-	fs.SetOutput(a.stderr)
+	fs.SetOutput(sanitizedTextWriter{dst: a.stderr})
 	if cmd.Register != nil {
 		cmd.Register(fs)
 	}
