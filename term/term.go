@@ -159,6 +159,19 @@ func Sanitize(text string) string {
 					i++
 				}
 			default:
+				// nF escape sequence (ECMA-35): ESC, one or more intermediate
+				// bytes (0x20..0x2F), then a final byte (0x30..0x7E), e.g. the
+				// charset designation \x1b(B. Consume the whole sequence so the
+				// final byte does not leak into visible output.
+				if next >= 0x20 && next <= 0x2F {
+					for i < n && text[i] >= 0x20 && text[i] <= 0x2F {
+						i++
+					}
+					if i < n && text[i] >= 0x30 && text[i] <= 0x7E {
+						i++
+					}
+					break
+				}
 				// 2-byte escape sequence: ESC followed by any printable character (e.g. \x1b=, \x1bc)
 				if next >= 0x20 && next <= 0x7E {
 					i++
