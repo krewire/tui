@@ -82,7 +82,7 @@ func main() {
 ## Verification
 
 ```bash
-cd /home/krewire/workspace/krewire/tui/core
+cd https://github.com/krewire/tui/tree/main/core
 gofmt -l .
 go vet ./...
 CGO_ENABLED=0 go test -v ./...
