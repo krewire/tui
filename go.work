@@ -1,7 +1,8 @@
 go 1.27.3
 
 use (
-	./core
-	./term
+	.
 	../go/core/errors
+	../go/tui/core
+	../go/tui/term
 )
