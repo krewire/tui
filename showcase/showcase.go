@@ -1,4 +1,4 @@
-package main
+package showcase
 
 import (
 	"flag"
@@ -11,8 +11,9 @@ import (
 	"go.krewire.com/tui/term"
 )
 
-func buildApp(out io.Writer) *tui.App {
-	app := tui.NewApp("krewire-tui", "0.1.0")
+// BuildApp constructs the Krewire TUI showcase application model.
+func BuildApp(out io.Writer) *tui.App {
+	app := tui.NewApp("krew", "0.1.0")
 	t := term.NewTerminalFor(os.Stdout)
 	if f, ok := out.(*os.File); ok {
 		t = term.NewTerminalFor(f)
@@ -46,11 +47,4 @@ func buildApp(out io.Writer) *tui.App {
 		},
 	))
 	return app
-}
-
-func main() {
-	code := buildApp(os.Stdout).Run(os.Args[1:])
-	if code != tui.ExitCodeSuccess {
-		os.Exit(int(code))
-	}
 }

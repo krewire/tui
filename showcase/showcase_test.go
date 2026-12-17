@@ -1,4 +1,4 @@
-package main
+package showcase
 
 import (
 	"bytes"
@@ -8,21 +8,17 @@ import (
 	"go.krewire.com/tui/core"
 )
 
-func TestAppInfoCommand(t *testing.T) {
+func TestAppInfoAndDemo(t *testing.T) {
 	var out bytes.Buffer
-	code := buildApp(&out).Run([]string{"info"})
-	if code != tui.ExitCodeSuccess {
+	if code := BuildApp(&out).Run([]string{"info"}); code != tui.ExitCodeSuccess {
 		t.Fatalf("Run(info) = %d, want 0", code)
 	}
 	if !strings.Contains(out.String(), "krewire-tui") {
-		t.Fatalf("unexpected output: %q", out.String())
+		t.Fatalf("unexpected info output: %q", out.String())
 	}
-}
 
-func TestAppDemoCommand(t *testing.T) {
-	var out bytes.Buffer
-	code := buildApp(&out).Run([]string{"demo"})
-	if code != tui.ExitCodeSuccess {
+	out.Reset()
+	if code := BuildApp(&out).Run([]string{"demo"}); code != tui.ExitCodeSuccess {
 		t.Fatalf("Run(demo) = %d, want 0", code)
 	}
 	if !strings.Contains(out.String(), "Prompt Suite") || !strings.Contains(out.String(), "100%") {
