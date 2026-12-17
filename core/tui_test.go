@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/krewire/krewire/errs"
+	"go.krewire.com/core/errors"
 )
 
 func successHandler(*flag.FlagSet) errs.ExitCode {

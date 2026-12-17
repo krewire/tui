@@ -14,8 +14,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/krewire/krewire/errs"
 	"github.com/krewire/tui/term"
+	"go.krewire.com/core/errors"
 )
 
 // ExitCode aliases the standard process exit code.
