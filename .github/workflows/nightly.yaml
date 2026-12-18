@@ -18,15 +18,9 @@ env:
 
 jobs:
   nightly-quality:
-    name: Nightly Quality (${{ matrix.module }})
+    name: Nightly Quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        module:
-          - core
-          - term
     steps:
       - name: Checkout Code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -39,28 +33,28 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
           cache: false
 
-      - name: Provision Core Dependencies
+      - name: Provision Go Dependencies
         run: |
-          if [ ! -d "../krewire" ]; then
-            git clone --depth 1 https://github.com/krewire/krewire.git ../krewire
+          if [ ! -d "../go" ]; then
+            git clone --depth 1 https://github.com/krewire/go.git ../go
           fi
 
       - name: Static Analysis (go vet)
         run: |
-          go vet ./${{ matrix.module }}/...
+          go vet ./...
 
       - name: Unit & Race Tests with Coverage
         run: |
-          go test -v -race -coverprofile=coverage.out ./${{ matrix.module }}/...
+          go test -v -race -coverprofile=coverage.out ./...
 
       - name: Pure-Go Compilation
         run: |
-          CGO_ENABLED=0 go build ./${{ matrix.module }}/...
+          CGO_ENABLED=0 go build ./...
 
       - name: Record Nightly Summary
         if: always()
         run: |
-          echo "### Nightly Quality: \`${{ matrix.module }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Nightly Quality" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Source Commit**: \`${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Go Toolchain**: \`${{ env.GO_VERSION }}\`" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Status**: \`${{ job.status }}\`" >> "$GITHUB_STEP_SUMMARY"
